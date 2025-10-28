@@ -1,0 +1,98 @@
+{
+  "timestamp": "2025-10-28T12:32:56.082938",
+  "total_tests": 18,
+  "passed_tests": 14,
+  "success_rate": 77.77777777777779,
+  "test_results": [
+    {
+      "test_name": "Admin Login",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiODBkNWI5NTgtMWQ2OC00N2Y3LTk2OWYtYzQzYzFhNGVjYWVhIiwiZW1haWwiOiJ0aGVyb3lhbHN2YWxsZXlAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzYyM..."
+    },
+    {
+      "test_name": "User Registration",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMGRmOGYwMzAtZmI3NS00OTEwLWIyYjItZmQxYmZjZjFiYjBkIiwiZW1haWwiOiJ0ZXN0dXNlcl8xMjMyNTRAZXhhbXBsZS5jb20iLCJyb2xlIjoidXNlciIsImV4cCI6MTc2M..."
+    },
+    {
+      "test_name": "Artist Registration",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiOTFkMTVhZmItZTcxZC00NTA5LWI1ODEtYWI1ZTc3ZDE0ZjQ4IiwiZW1haWwiOiJ0ZXN0YXJ0aXN0XzEyMzI1NEBleGFtcGxlLmNvbSIsInJvbGUiOiJhcnRpc3QiLCJleHAiO..."
+    },
+    {
+      "test_name": "Get Songs (No Auth)",
+      "status": "FAIL",
+      "details": "Status: 403 | Error: {'detail': 'Not authenticated'}"
+    },
+    {
+      "test_name": "Get Playlists (No Auth)",
+      "status": "FAIL",
+      "details": "Status: 403 | Error: {'detail': 'Not authenticated'}"
+    },
+    {
+      "test_name": "Admin Stats (No Auth)",
+      "status": "FAIL",
+      "details": "Status: 403 | Error: {'detail': 'Not authenticated'}"
+    },
+    {
+      "test_name": "Get Songs (User)",
+      "status": "PASS",
+      "details": "Status: 200 | Response: []..."
+    },
+    {
+      "test_name": "Get User Playlists",
+      "status": "PASS",
+      "details": "Status: 200 | Response: []..."
+    },
+    {
+      "test_name": "Create Playlist",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"id\": \"17ce9412-a4c8-4899-afa2-90edf85cc644\",\n  \"user_id\": \"0df8f030-fb75-4910-b2b2-fd1bfcf1bb0d\",\n  \"name\": \"Test Playlist\",\n  \"description\": \"Test playlist description\",\n  \"song_ids\": [],\n  \"cov..."
+    },
+    {
+      "test_name": "User Access Admin Stats",
+      "status": "PASS",
+      "details": "Status: 403 | Response: {\n  \"detail\": \"Admins only\"\n}..."
+    },
+    {
+      "test_name": "Get Artist Songs",
+      "status": "PASS",
+      "details": "Status: 200 | Response: []..."
+    },
+    {
+      "test_name": "Get Artist Stats",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"total_songs\": 0,\n  \"approved_songs\": 0,\n  \"pending_songs\": 0,\n  \"rejected_songs\": 0,\n  \"total_plays\": 0\n}..."
+    },
+    {
+      "test_name": "Upload Song",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"id\": \"d5d3af3c-ca99-4ecd-954f-31fe6d172f8e\",\n  \"title\": \"Test Song\",\n  \"artist_id\": \"91d15afb-e71d-4509-b581-ab5e77d14f48\",\n  \"artist_name\": \"Test Artist\",\n  \"album\": \"Test Album\",\n  \"genre\": \"Te..."
+    },
+    {
+      "test_name": "Artist Access Admin Stats",
+      "status": "PASS",
+      "details": "Status: 403 | Response: {\n  \"detail\": \"Admins only\"\n}..."
+    },
+    {
+      "test_name": "Get Admin Stats",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"total_users\": 3,\n  \"total_songs\": 1,\n  \"pending_songs\": 1,\n  \"approved_songs\": 0\n}..."
+    },
+    {
+      "test_name": "Get Pending Songs",
+      "status": "PASS",
+      "details": "Status: 200 | Response: [\n  {\n    \"id\": \"d5d3af3c-ca99-4ecd-954f-31fe6d172f8e\",\n    \"title\": \"Test Song\",\n    \"artist_id\": \"91d15afb-e71d-4509-b581-ab5e77d14f48\",\n    \"artist_name\": \"Test Artist\",\n    \"album\": \"Test Album\",\n..."
+    },
+    {
+      "test_name": "Approve Song",
+      "status": "FAIL",
+      "details": "Status: 422 | Error: {'detail': [{'type': 'missing', 'loc': ['query', 'approved'], 'msg': 'Field required', 'input': None, 'url': 'https://errors.pydantic.dev/2.12/v/missing'}]}"
+    },
+    {
+      "test_name": "Get Songs for Playback",
+      "status": "PASS",
+      "details": "Status: 200 | Response: []..."
+    }
+  ]
+}
