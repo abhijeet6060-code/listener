@@ -176,9 +176,9 @@ const Landing = ({ onLogin }) => {
                           <SelectTrigger data-testid="role-select" className="border-rose-200">
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="user">Music Listener</SelectItem>
-                            <SelectItem value="artist">Artist/Creator</SelectItem>
+                          <SelectContent data-testid="role-select-content">
+                            <SelectItem value="user" data-testid="role-option-user">Music Listener</SelectItem>
+                            <SelectItem value="artist" data-testid="role-option-artist">Artist/Creator</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
