@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-10-28T12:32:56.082938",
-  "total_tests": 18,
-  "passed_tests": 14,
-  "success_rate": 77.77777777777779,
+  "timestamp": "2025-10-28T12:33:21.974549",
+  "total_tests": 19,
+  "passed_tests": 16,
+  "success_rate": 84.21052631578947,
   "test_results": [
     {
       "test_name": "Admin Login",
@@ -12,12 +12,12 @@
     {
       "test_name": "User Registration",
       "status": "PASS",
-      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMGRmOGYwMzAtZmI3NS00OTEwLWIyYjItZmQxYmZjZjFiYjBkIiwiZW1haWwiOiJ0ZXN0dXNlcl8xMjMyNTRAZXhhbXBsZS5jb20iLCJyb2xlIjoidXNlciIsImV4cCI6MTc2M..."
+      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiYmVkYjZmNDUtMTJmYi00MjQ3LWI3MTEtNDBjY2RkYmVjYWEzIiwiZW1haWwiOiJ0ZXN0dXNlcl8xMjMzMjBAZXhhbXBsZS5jb20iLCJyb2xlIjoidXNlciIsImV4cCI6MTc2M..."
     },
     {
       "test_name": "Artist Registration",
       "status": "PASS",
-      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiOTFkMTVhZmItZTcxZC00NTA5LWI1ODEtYWI1ZTc3ZDE0ZjQ4IiwiZW1haWwiOiJ0ZXN0YXJ0aXN0XzEyMzI1NEBleGFtcGxlLmNvbSIsInJvbGUiOiJhcnRpc3QiLCJleHAiO..."
+      "details": "Status: 200 | Response: {\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTRiOTFlNTQtNzEzYi00Mjg1LWE5N2QtNDRjNzMyMDQ0ZjQyIiwiZW1haWwiOiJ0ZXN0YXJ0aXN0XzEyMzMyMEBleGFtcGxlLmNvbSIsInJvbGUiOiJhcnRpc3QiLCJleHAiO..."
     },
     {
       "test_name": "Get Songs (No Auth)",
@@ -47,7 +47,7 @@
     {
       "test_name": "Create Playlist",
       "status": "PASS",
-      "details": "Status: 200 | Response: {\n  \"id\": \"17ce9412-a4c8-4899-afa2-90edf85cc644\",\n  \"user_id\": \"0df8f030-fb75-4910-b2b2-fd1bfcf1bb0d\",\n  \"name\": \"Test Playlist\",\n  \"description\": \"Test playlist description\",\n  \"song_ids\": [],\n  \"cov..."
+      "details": "Status: 200 | Response: {\n  \"id\": \"260d3d7e-5b42-4ebe-9d6b-05466881c338\",\n  \"user_id\": \"bedb6f45-12fb-4247-b711-40ccddbecaa3\",\n  \"name\": \"Test Playlist\",\n  \"description\": \"Test playlist description\",\n  \"song_ids\": [],\n  \"cov..."
     },
     {
       "test_name": "User Access Admin Stats",
@@ -67,7 +67,7 @@
     {
       "test_name": "Upload Song",
       "status": "PASS",
-      "details": "Status: 200 | Response: {\n  \"id\": \"d5d3af3c-ca99-4ecd-954f-31fe6d172f8e\",\n  \"title\": \"Test Song\",\n  \"artist_id\": \"91d15afb-e71d-4509-b581-ab5e77d14f48\",\n  \"artist_name\": \"Test Artist\",\n  \"album\": \"Test Album\",\n  \"genre\": \"Te..."
+      "details": "Status: 200 | Response: {\n  \"id\": \"dc7c567e-f0e0-49a7-be21-f9cbb0665fad\",\n  \"title\": \"Test Song\",\n  \"artist_id\": \"54b91e54-713b-4285-a97d-44c732044f42\",\n  \"artist_name\": \"Test Artist\",\n  \"album\": \"Test Album\",\n  \"genre\": \"Te..."
     },
     {
       "test_name": "Artist Access Admin Stats",
@@ -77,7 +77,7 @@
     {
       "test_name": "Get Admin Stats",
       "status": "PASS",
-      "details": "Status: 200 | Response: {\n  \"total_users\": 3,\n  \"total_songs\": 1,\n  \"pending_songs\": 1,\n  \"approved_songs\": 0\n}..."
+      "details": "Status: 200 | Response: {\n  \"total_users\": 5,\n  \"total_songs\": 2,\n  \"pending_songs\": 2,\n  \"approved_songs\": 0\n}..."
     },
     {
       "test_name": "Get Pending Songs",
@@ -86,13 +86,18 @@
     },
     {
       "test_name": "Approve Song",
-      "status": "FAIL",
-      "details": "Status: 422 | Error: {'detail': [{'type': 'missing', 'loc': ['query', 'approved'], 'msg': 'Field required', 'input': None, 'url': 'https://errors.pydantic.dev/2.12/v/missing'}]}"
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"message\": \"Song approved\"\n}..."
     },
     {
       "test_name": "Get Songs for Playback",
       "status": "PASS",
-      "details": "Status: 200 | Response: []..."
+      "details": "Status: 200 | Response: [\n  {\n    \"id\": \"dc7c567e-f0e0-49a7-be21-f9cbb0665fad\",\n    \"title\": \"Test Song\",\n    \"artist_id\": \"54b91e54-713b-4285-a97d-44c732044f42\",\n    \"artist_name\": \"Test Artist\",\n    \"album\": \"Test Album\",\n..."
+    },
+    {
+      "test_name": "Record Song Play",
+      "status": "PASS",
+      "details": "Status: 200 | Response: {\n  \"message\": \"Play recorded\"\n}..."
     }
   ]
 }
