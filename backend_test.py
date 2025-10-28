@@ -238,12 +238,13 @@ class ListenerAPITester:
         
         # Test song approval (if we have an uploaded song)
         if hasattr(self, 'uploaded_song_id'):
-            self.run_test(
+            # Test with query parameters instead of body
+            approve_url = f"/admin/songs/{self.uploaded_song_id}/approve?approved=true"
+            success, response = self.run_test(
                 "Approve Song",
                 "POST",
-                f"/admin/songs/{self.uploaded_song_id}/approve",
+                approve_url,
                 200,
-                data={"approved": True},
                 headers=headers
             )
 
