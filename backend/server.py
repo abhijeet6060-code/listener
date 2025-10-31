@@ -245,8 +245,8 @@ async def upload_song(
     if user['role'] not in ['artist', 'admin']:
         raise HTTPException(status_code=403, detail="Only artists can upload songs")
     
-    file_url = upload_to_s3(audio_file, "audio")
-    cover_url = upload_to_s3(cover_image, "covers") if cover_image else None
+    file_url = save_upload_file(audio_file, "audio")
+    cover_url = save_upload_file(cover_image, "covers") if cover_image else None
     
     song = Song(
         title=title,
