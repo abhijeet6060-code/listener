@@ -146,25 +146,33 @@ async def require_role(role: str, user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=403, detail="Insufficient permissions")
     return user
 
-def upload_to_s3(file, folder: str) -> str:
-    """Upload file to S3 or return placeholder URL"""
+def save_upload_file(upload_file: UploadFile, folder: str) -> str:
+    """Save uploaded file to local storage"""
     try:
-        if AWS_ACCESS_KEY and AWS_SECRET_KEY and AWS_BUCKET:
-            s3_client = boto3.client(
-                's3',
-                aws_access_key_id=AWS_ACCESS_KEY,
-                aws_secret_access_key=AWS_SECRET_KEY,
-                region_name=AWS_REGION
-            )
-            file_key = f"{folder}/{uuid.uuid4()}_{file.filename}"
-            s3_client.upload_fileobj(file.file, AWS_BUCKET, file_key)
-            return f"https://{AWS_BUCKET}.s3.{AWS_REGION}.amazonaws.com/{file_key}"
+        # Generate unique filename
+        file_extension = Path(upload_file.filename).suffix
+        unique_filename = f"{uuid.uuid4()}{file_extension}"
+        
+        # Determine directory based on folder type
+        if folder == "audio":
+            save_dir = AUDIO_DIR
+        elif folder == "covers":
+            save_dir = COVERS_DIR
         else:
-            # Return placeholder URL if AWS not configured
-            return f"https://placeholder-audio.com/{folder}/{file.filename}"
+            save_dir = UPLOAD_DIR / folder
+            save_dir.mkdir(parents=True, exist_ok=True)
+        
+        # Save file
+        file_path = save_dir / unique_filename
+        with file_path.open("wb") as buffer:
+            shutil.copyfileobj(upload_file.file, buffer)
+        
+        # Return URL path for accessing the file
+        backend_url = os.environ.get('BACKEND_URL', 'http://localhost:8001')
+        return f"{backend_url}/uploads/{folder}/{unique_filename}"
     except Exception as e:
-        logging.error(f"S3 upload error: {e}")
-        return f"https://placeholder-audio.com/{folder}/{file.filename}"
+        logging.error(f"File upload error: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to upload file: {str(e)}")
 
 # Initialize admin user on startup
 @app.on_event("startup")
