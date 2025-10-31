@@ -1,6 +1,6 @@
 # 🎵 Listener - Music Streaming Platform
 
-A production-ready music streaming web application with role-based authentication, song approval workflow, and real-time music playback.
+A production-ready music streaming web application with role-based authentication, song approval workflow, and real-time music playback. **Now with local file storage - no AWS needed!**
 
 ## 🌟 Features
 
@@ -35,9 +35,17 @@ A production-ready music streaming web application with role-based authenticatio
 - **Email**: theroyalsvalley@gmail.com
 - **Password**: admin123
 
-### AWS S3 Configuration
-Add your AWS credentials to `/app/backend/.env`:
+### File Storage
+The app now uses **local file storage** by default. Files are stored in `/app/backend/uploads/`:
+- Audio files: `/app/backend/uploads/audio/`
+- Cover images: `/app/backend/uploads/covers/`
+
+**No AWS configuration needed!** Files are served directly from the backend server.
+
+### Optional: AWS S3 Configuration
+If you prefer AWS S3 storage, update `/app/backend/.env`:
 ```env
+STORAGE_TYPE="s3"
 AWS_ACCESS_KEY_ID="your-aws-access-key"
 AWS_SECRET_ACCESS_KEY="your-aws-secret-key"
 AWS_REGION="us-east-1"
@@ -55,6 +63,10 @@ AWS_S3_BUCKET="your-bucket-name"
 - `POST /api/songs/upload` - Upload song (artists only)
 - `POST /api/songs/{id}/play` - Record play
 
+### Static Files
+- `GET /uploads/audio/{filename}` - Stream audio files
+- `GET /uploads/covers/{filename}` - Get cover images
+
 ### Admin
 - `GET /api/admin/pending-songs` - Get pending songs
 - `POST /api/admin/songs/{id}/approve` - Approve/reject song
@@ -66,6 +78,25 @@ AWS_S3_BUCKET="your-bucket-name"
 - **Artist**: All user features + upload songs, view stats
 - **Admin**: All features + approve/reject songs, view platform stats
 
+## 📁 Local Storage Structure
+
+```
+/app/backend/uploads/
+├── audio/           # Audio files (MP3, WAV, etc.)
+│   └── {uuid}.mp3
+└── covers/          # Cover images (JPG, PNG, etc.)
+    └── {uuid}.jpg
+```
+
+Files are automatically organized and served with unique UUIDs to prevent conflicts.
+
+## ✨ Recent Updates
+
+- **✅ Local Storage**: No AWS required - files stored on server
+- **✅ Static File Serving**: Direct file access via `/uploads/` endpoint
+- **✅ Automatic Directory Creation**: Upload folders created on startup
+- **✅ Production Ready**: Works out of the box with zero external dependencies
+
 ---
 
-Built with FastAPI, React, and MongoDB
+Built with FastAPI, React, and MongoDB | Now 100% self-hosted!
